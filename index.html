@@ -1,1 +1,1048 @@
 
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Daily Market Briefing — June 15, 2026</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --bg-elev: #141821;
+    --bg-card: #1a1f2b;
+    --border: #2a3142;
+    --text: #e6e9ef;
+    --text-dim: #9aa3b3;
+    --text-faint: #6b7280;
+    --accent: #6ea8ff;
+    --green: #16a34a;
+    --green-bg: rgba(22, 163, 74, 0.10);
+    --green-border: rgba(22, 163, 74, 0.35);
+    --red: #dc2626;
+    --red-bg: rgba(220, 38, 38, 0.10);
+    --red-border: rgba(220, 38, 38, 0.35);
+    --amber: #d97706;
+  }
+  [data-theme="light"] {
+    --bg: #f7f8fa;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --border: #e2e5eb;
+    --text: #1a1d24;
+    --text-dim: #4a525e;
+    --text-faint: #7a8290;
+    --accent: #2563eb;
+    --green-bg: rgba(22, 163, 74, 0.08);
+    --green-border: rgba(22, 163, 74, 0.30);
+    --red-bg: rgba(220, 38, 38, 0.08);
+    --red-border: rgba(220, 38, 38, 0.30);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px; line-height: 1.55;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 24px 20px 80px; }
+
+  header.briefing {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px;
+    gap: 20px; flex-wrap: wrap;
+  }
+  header.briefing .title h1 { margin: 0 0 6px; font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+  header.briefing .title .meta { color: var(--text-dim); font-size: 13px; }
+  header.briefing .title .summary { margin-top: 12px; color: var(--text-dim); font-size: 15px; max-width: 720px; }
+  .theme-toggle {
+    background: var(--bg-elev); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 8px 14px; font-size: 13px; cursor: pointer; white-space: nowrap;
+  }
+  .theme-toggle:hover { border-color: var(--accent); }
+
+  h2.section { font-size: 20px; margin: 36px 0 16px; font-weight: 600; }
+  h3.subsection {
+    font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-dim); margin: 18px 0 10px; font-weight: 600;
+  }
+
+  .predictions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 800px) { .predictions-grid { grid-template-columns: 1fr; } }
+
+  .pred-column { border: 1px solid var(--border); border-radius: 10px; padding: 18px; background: var(--bg-elev); }
+  .pred-column.rise { border-color: var(--green-border); background: var(--green-bg); }
+  .pred-column.fall { border-color: var(--red-border); background: var(--red-bg); }
+  .pred-column .col-header { font-size: 18px; font-weight: 700; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+  .pred-column.rise .col-header { color: var(--green); }
+  .pred-column.fall .col-header { color: var(--red); }
+
+  .pick { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+  .pick .pick-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+  .pick .ticker { font-weight: 700; font-size: 16px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .pick .company { color: var(--text-dim); font-size: 13px; }
+  .pick .price { font-size: 13px; color: var(--text); }
+  .pick .change.pos { color: var(--green); font-weight: 600; }
+  .pick .change.neg { color: var(--red); font-weight: 600; }
+  .pick .score-badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; font-family: ui-monospace, monospace; background: var(--bg-elev); border: 1px solid var(--border); }
+  .pick .reasoning { font-size: 13.5px; color: var(--text-dim); margin-top: 8px; line-height: 1.5; }
+  .pick .geo-tag { display: inline-block; font-size: 10px; padding: 1px 6px; background: rgba(110, 168, 255, 0.12); color: var(--accent); border: 1px solid rgba(110, 168, 255, 0.35); border-radius: 4px; margin-left: 6px; font-weight: 600; vertical-align: middle; }
+
+  .radar-block { margin-top: 22px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+  .radar-block h3 { margin: 0 0 12px; font-size: 16px; color: var(--amber); }
+  .radar-item { font-size: 13.5px; color: var(--text-dim); margin-bottom: 8px; }
+  .radar-item .r-ticker { font-family: ui-monospace, monospace; font-weight: 700; color: var(--accent); }
+
+  .geo-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .geo-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px; }
+  .geo-card .geo-theme { font-size: 16px; font-weight: 700; margin: 0 0 8px; color: var(--text); }
+  .geo-card .geo-context { font-size: 13.5px; color: var(--text-dim); margin: 0 0 12px; line-height: 1.55; }
+  .geo-card .geo-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+  @media (max-width: 700px) { .geo-card .geo-split { grid-template-columns: 1fr; } }
+  .geo-side { border-radius: 6px; padding: 10px 12px; font-size: 13px; }
+  .geo-side.winners { background: var(--green-bg); border: 1px solid var(--green-border); }
+  .geo-side.losers { background: var(--red-bg); border: 1px solid var(--red-border); }
+  .geo-side .geo-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin-bottom: 6px; }
+  .geo-side.winners .geo-label { color: var(--green); }
+  .geo-side.losers .geo-label { color: var(--red); }
+  .geo-side ul { margin: 0; padding-left: 18px; }
+  .geo-side li { margin-bottom: 4px; line-height: 1.5; }
+  .geo-side .geo-ticker { font-family: ui-monospace, monospace; font-weight: 600; color: var(--accent); }
+  .geo-card .geo-sources { margin-top: 10px; font-size: 12px; color: var(--text-faint); }
+  .geo-card .geo-sources a { color: var(--accent); text-decoration: none; margin-right: 10px; }
+  .geo-card .geo-sources a:hover { text-decoration: underline; }
+
+  .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .news-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+  .news-card .news-head { font-size: 15px; font-weight: 600; margin: 0 0 6px; line-height: 1.4; }
+  .news-card .news-meta { font-size: 12px; color: var(--text-faint); margin-bottom: 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .news-card .ticker-chip { font-family: ui-monospace, monospace; font-size: 11px; background: var(--bg-elev); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; color: var(--accent); }
+  .news-card .catalyst-chip { font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--bg-elev); border: 1px solid var(--border); }
+  .news-card .catalyst-chip.pos { color: var(--green); border-color: var(--green-border); }
+  .news-card .catalyst-chip.neg { color: var(--red); border-color: var(--red-border); }
+  .news-card .catalyst-chip.neu { color: var(--text-dim); }
+  .news-card p.summary { margin: 8px 0; font-size: 13.5px; color: var(--text-dim); }
+  .news-card a.source { font-size: 12px; color: var(--accent); text-decoration: none; }
+  .news-card a.source:hover { text-decoration: underline; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table.fundamentals { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--bg-card); }
+  table.fundamentals th, table.fundamentals td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  table.fundamentals th { background: var(--bg-elev); font-weight: 600; cursor: pointer; user-select: none; position: sticky; top: 0; }
+  table.fundamentals th:hover { color: var(--accent); }
+  table.fundamentals th .sort-indicator { color: var(--text-faint); font-size: 10px; margin-left: 4px; }
+  table.fundamentals tbody tr:hover { background: var(--bg-elev); }
+  table.fundamentals td.num { text-align: right; font-family: ui-monospace, monospace; }
+  table.fundamentals td.ticker { font-family: ui-monospace, monospace; font-weight: 600; color: var(--accent); }
+
+  footer.disclaimer { margin-top: 50px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev); color: var(--text-dim); font-size: 12.5px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="briefing">
+    <div class="title">
+      <h1>Daily Market Briefing — June 15, 2026</h1>
+      <div class="meta">Generated Monday, June 15, 2026 · US &amp; India coverage</div>
+      <p class="summary">A landmark US–Iran peace deal to reopen the Strait of Hormuz has triggered a broad global risk-on rally — Nasdaq surged 3%, the Dow hit an all-time record, and India's Sensex added 736 points. Oil cratered 4–5%, crushing upstream energy names while lifting airlines, paints, tyres, and industrials. Tech and AI semiconductor names accelerated further on rate-cut optimism; SpaceX (SPCX) extended its record IPO gains while corporate M&amp;A dominated the mid-cap tape (Fox/Roku, AmEx/TheFork).</p>
+    </div>
+    <button class="theme-toggle" onclick="toggleTheme()">Toggle theme</button>
+  </header>
+
+  <!-- ============ PREDICTIONS ============ -->
+  <h2 class="section">Today's predictions</h2>
+  <div class="predictions-grid">
+
+    <!-- RISE COLUMN -->
+    <div class="pred-column rise">
+      <div class="col-header">▲ Likely to rise today</div>
+
+      <h3 class="subsection">United States</h3>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">MU</span> <span class="company">Micron Technology</span><span class="geo-tag">🌐 Geopolitical</span></span>
+          <span class="price">$1,063 <span class="change pos">+~8%</span></span>
+          <span class="score-badge">+7</span>
+        </div>
+        <div class="reasoning"><strong>News (+4):</strong> Micron surged past $1,000 today with analysts at TD Cowen lifting their price target by 127% to $1,500, citing sustained AI-driven DRAM demand. Earnings due June 24 are expected to deliver a 32%+ beat vs. consensus, having topped estimates by ~33% last quarter. <strong>Geopolitical (+1):</strong> The Iran peace deal eases rate-hike fears, directly benefiting high-multiple growth names. <strong>Fundamentals (+1):</strong> TTM P/E near 46 is elevated but last quarter showed $23.9B revenue vs. $20B expected — the earnings power is real. Market cap just crossed $1T in record time. <strong>Momentum (+1):</strong> Stock is trading near its 52-week high of $1,089; AI memory supercycle narrative intact heading into Q3 earnings.</div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">NVDA</span> <span class="company">NVIDIA Corporation</span><span class="geo-tag">🌐 Geopolitical</span></span>
+          <span class="price">$211 <span class="change pos">+~2%</span></span>
+          <span class="score-badge">+5</span>
+        </div>
+        <div class="reasoning"><strong>News (+3):</strong> NVIDIA issued a heavily oversubscribed $25B bond deal today (priced at 4.25–4.5%), signalling management confidence and buyback capacity. Multiple analysts confirmed Buy ratings post-deal. The AI data-center spending wave shows no sign of slowing as hyperscalers accelerate Capex. <strong>Geopolitical (+1):</strong> Oil-price collapse reduces Fed rate-hike probability; lower rates support premium-multiple tech names. <strong>Fundamentals (+1):</strong> TTM P/E around 31–41 (sources vary) with a forward P/E near 23, well below the semiconductor industry median of 36. ROE historically very strong. <strong>Momentum (0):</strong> Trading mid-range in its 52-week band ($141–$237) — not chasing highs.</div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">TRIP</span> <span class="company">Tripadvisor</span></span>
+          <span class="price">~+12% <span class="change pos">premarket</span></span>
+          <span class="score-badge">+5</span>
+        </div>
+        <div class="reasoning"><strong>News (+5):</strong> American Express agreed to acquire Tripadvisor's TheFork restaurant-booking platform for $700 million in cash. TheFork generated $232M in revenue over the trailing 12 months and $28M in adjusted EBITDA. The deal unlocks significant value for TRIP shareholders by monetising a non-core asset, reducing TRIP's complexity and improving cash allocation. <strong>Fundamentals (0):</strong> Fundamentals are mixed as the core travel-review business faces structural headwinds, but this catalyst is asset-sale driven. <strong>Momentum (0):</strong> Stock had been underperforming — the deal provides a clear near-term re-rating trigger.</div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">WOLF</span> <span class="company">Wolfspeed Inc.</span></span>
+          <span class="price">~+16% <span class="change pos">session</span></span>
+          <span class="score-badge">+4</span>
+        </div>
+        <div class="reasoning"><strong>News (+4):</strong> Wolfspeed surged ~16% today after completing its post-reorganisation restructuring and filing pro-forma financials, demonstrating a cleaner balance sheet. The company has pivoted toward AI infrastructure and data-centre power management, which Citrini Research recently called a "crouching tiger." New share offering was absorbed without major dilution pressure. <strong>Fundamentals (-1):</strong> Still loss-making; limited fundamental cushion. <strong>Momentum (+1):</strong> Stock already up sharply in recent weeks — momentum is strong but risk is elevated. High-risk, high-reward pick.</div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">SPCX</span> <span class="company">SpaceX (Space Exploration Tech.)</span></span>
+          <span class="price">$178 <span class="change pos">+~11%</span></span>
+          <span class="score-badge">+3</span>
+        </div>
+        <div class="reasoning"><strong>News (+3):</strong> SpaceX extended its post-IPO momentum on day 2, rising ~11% to nearly $178, building on Friday's 19.3% debut pop. The stock is set for Russell index inclusion on June 26 and MSCI inclusion shortly after — both of which mechanically force passive funds to buy. Two major cloud/AI compute deals ($920M/mo with Google, $1.2B/mo with Anthropic's xAI Colossus) underpin recurring revenue. <strong>Fundamentals (-1):</strong> P/S near 110x; net income margin was -45% in 2025. No earnings report until September 2. Pure momentum and index-inclusion play for now. <strong>Momentum (+1):</strong> Near its 52-week (since IPO) high with institutional accumulation visible.</div>
+      </div>
+
+      <h3 class="subsection">India</h3>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">KALYANKJIL.NS</span> <span class="company">Kalyan Jewellers India</span><span class="geo-tag">🌐 Geopolitical</span></span>
+          <span class="price">₹383 <span class="change pos">+11.1%</span></span>
+          <span class="score-badge">+6</span>
+        </div>
+        <div class="reasoning"><strong>News (+3):</strong> Kalyan Jewellers was among the biggest Sensex gainers today, rising over 11%. Gold prices surged ~1.5% in India amid the US–Iran deal (safe-haven demand persisted even as oil fell), boosting jewellery demand expectations. <strong>Geopolitical (+2):</strong> Gold rising while geopolitical risk de-escalates is an unusual but live combination — safe-haven demand and risk-on spending (weddings, gifting) reinforce each other. <strong>Fundamentals (+1):</strong> Q4 FY26 net profit rose 118% YoY to ₹409.5Cr; India operations grew revenue 65%+ YoY. P/E ~35x is not cheap but is supported by earnings acceleration. <strong>Momentum (0):</strong> Stock at ₹383 is far below its 52-week high of ₹618, giving room to recover.</div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">INDIGO.NS</span> <span class="company">InterGlobe Aviation (IndiGo)</span><span class="geo-tag">🌐 Geopolitical</span></span>
+          <span class="price"><span class="change pos">+4.1% session</span></span>
+          <span class="score-badge">+5</span>
+        </div>
+        <div class="reasoning"><strong>News (+3):</strong> IndiGo was among the top Nifty50 gainers, rising ~4%, directly benefiting from Brent crude falling more than 4% after the Iran peace deal. Jet fuel accounts for roughly 25–30% of airline operating costs, so a sustained oil decline meaningfully improves unit economics. <strong>Geopolitical (+3):</strong> The reopening of the Strait of Hormuz is the direct catalyst — and if the deal holds into Friday's formal signing, this tailwind extends. A stronger rupee (up 40 paise) further reduces dollar-denominated fuel costs. <strong>Fundamentals (-1):</strong> IndiGo operates on thin airline margins; high D/E is typical for the sector. <strong>Momentum (0):</strong> Stock had been under pressure from high fuel costs — this is a reversal catalyst.</div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">ASHOKA.NS</span> <span class="company">Ashoka Buildcon</span></span>
+          <span class="price">₹138 <span class="change pos">+11.9%</span></span>
+          <span class="score-badge">+4</span>
+        </div>
+        <div class="reasoning"><strong>News (+4):</strong> Ashoka Buildcon won two major orders today: a ₹112.4Cr letter of acceptance from the Chhattisgarh State Industrial Development Corporation for a Gems &amp; Jewellery Park, and earlier additions to its infrastructure order book in Maharashtra. The stock became the biggest gainer in BSE's 'A' group, with volume running 13x the daily average. <strong>Fundamentals (0):</strong> Mid-sized infra company; P/E details not available, but order-book momentum is strong catalyst. <strong>Momentum (0):</strong> Stock near recent lows, so order wins provide a clear re-rating trigger.</div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">BFORG.NS</span> <span class="company">Bharat Forge</span></span>
+          <span class="price"><span class="change pos">+3.8% session</span></span>
+          <span class="score-badge">+4</span>
+        </div>
+        <div class="reasoning"><strong>News (+3):</strong> Bharat Forge's defence subsidiary Kalyani Strategic Systems showcased the MArG artillery gun series at Eurosatory 2026, one of the world's largest defence exhibitions. Global defence spending remains elevated post-conflict, and a live showcase at a premier exhibition drives visibility for international orders. <strong>Fundamentals (+1):</strong> Bharat Forge is a well-capitalised diversified manufacturer with strong engineering heritage; defence is a high-margin growth vector. <strong>Momentum (0):</strong> Mid-range momentum — not stretched.</div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">TITAN.NS</span> <span class="company">Titan Company Ltd</span><span class="geo-tag">🌐 Geopolitical</span></span>
+          <span class="price">₹4,284 <span class="change pos">+2.4%</span></span>
+          <span class="score-badge">+3</span>
+        </div>
+        <div class="reasoning"><strong>News (+2):</strong> Titan rallied as the jewellery sector broadly re-rated on higher gold prices (up 2.1% internationally to $4,328/oz) and risk-on consumer sentiment following the peace deal. <strong>Geopolitical (+1):</strong> Gold's rise benefits Titan's jewellery business even as broader risk appetite lifts discretionary spending. <strong>Fundamentals (0):</strong> Titan is a premium-valued Tata group company with strong brand moat; fundamentals broadly supportive. <strong>Momentum (0):</strong> Reasonable positioning; not at extremes.</div>
+      </div>
+    </div>
+
+    <!-- FALL COLUMN -->
+    <div class="pred-column fall">
+      <div class="col-header">▼ Likely to fall today</div>
+
+      <h3 class="subsection">United States</h3>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">FOX</span> <span class="company">Fox Corporation</span></span>
+          <span class="price">$53 <span class="change neg">-9.5% to -15%</span></span>
+          <span class="score-badge">-5</span>
+        </div>
+        <div class="reasoning"><strong>News (-5):</strong> Fox Corporation announced a $22 billion acquisition of Roku in a cash-and-stock deal at $160/share, an 11% premium to Roku's Friday close. Investors reacted sharply negatively to Fox as an acquirer — the deal is a large stretch, taking Fox into a streaming hardware/platform business far from its core news and sports operations. Fox stock fell 9.5% in premarket and as much as 15% intraday. <strong>Fundamentals (-1):</strong> The deal adds significant leverage and execution risk. <strong>Momentum (-1):</strong> Clearly breaking down on this news.</div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">FANG</span> <span class="company">Diamondback Energy</span><span class="geo-tag">🌐 Geopolitical</span></span>
+          <span class="price"><span class="change neg">-3.5% session</span></span>
+          <span class="score-badge">-5</span>
+        </div>
+        <div class="reasoning"><strong>News (-2):</strong> WTI crude fell over 5% to near $80/barrel following the Strait of Hormuz reopening, directly compressing realised oil prices for Permian producers. <strong>Geopolitical (-3):</strong> Diamondback is a pure-play Permian oil producer whose revenue is 100% correlated to crude prices. The peace deal removes the geopolitical risk premium that had inflated oil prices — this is a direct victim. Q1 results were strong, but guidance was built on higher oil prices that are now unwinding. <strong>Fundamentals (0):</strong> Operationally excellent company; the issue is the macro input reversal. <strong>Momentum (-1):</strong> Stock was near recent highs on the oil trade; now faces de-rating.</div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">APA</span> <span class="company">APA Corporation</span><span class="geo-tag">🌐 Geopolitical</span></span>
+          <span class="price"><span class="change neg">-3.5% session</span></span>
+          <span class="score-badge">-5</span>
+        </div>
+        <div class="reasoning"><strong>News (-2):</strong> APA fell over 3.5% as the oil complex sold off sharply on the Iran deal. <strong>Geopolitical (-3):</strong> APA has operations in the Permian and internationally — the price shock hits directly. Compared to Diamondback, APA has more leverage and less operational efficiency, making the downside worse. <strong>Fundamentals (-1):</strong> More leveraged balance sheet than peers; less able to absorb a prolonged oil price decline. <strong>Momentum (0):</strong> Had been recovering on oil geopolitical tailwinds which are now reversing.</div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">XOM</span> <span class="company">ExxonMobil</span><span class="geo-tag">🌐 Geopolitical</span></span>
+          <span class="price"><span class="change neg">-2.5% session</span></span>
+          <span class="score-badge">-4</span>
+        </div>
+        <div class="reasoning"><strong>News (-1):</strong> Major oil producers broadly fell as crude dropped. <strong>Geopolitical (-3):</strong> Exxon's revenue is tightly correlated to oil prices. The Strait of Hormuz reopening removes the supply disruption risk premium that was supporting crude near $87+. <strong>Fundamentals (+1):</strong> Exxon's scale and diversified operations provide some protection — hence less severe than pure-play E&amp;P names. <strong>Momentum (-1):</strong> Energy was already being rotated out as AI/tech dominated; this accelerates that rotation.</div>
+      </div>
+
+      <h3 class="subsection">India</h3>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">ONGC.NS</span> <span class="company">Oil &amp; Natural Gas Corp.</span><span class="geo-tag">🌐 Geopolitical</span></span>
+          <span class="price"><span class="change neg">-1.0% session</span></span>
+          <span class="score-badge">-5</span>
+        </div>
+        <div class="reasoning"><strong>News (-2):</strong> ONGC was a Nifty50 loser as Brent crude fell more than 4% below $83.5/barrel. <strong>Geopolitical (-3):</strong> ONGC is India's largest upstream oil producer — its entire revenue base is crude-price driven. The Iran peace deal removes the war risk premium that had propped crude. With India importing ~85% of crude, lower prices are broadly positive for India macro, but specifically negative for upstream producers like ONGC. <strong>Fundamentals (0):</strong> ONGC has a reasonable balance sheet and PSU stability, but cannot escape price-linked revenue compression. <strong>Momentum (0):</strong> Was already under pressure in recent weeks.</div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">OILIND.NS</span> <span class="company">Oil India Ltd</span><span class="geo-tag">🌐 Geopolitical</span></span>
+          <span class="price"><span class="change neg">-1.0% to -2% session</span></span>
+          <span class="score-badge">-4</span>
+        </div>
+        <div class="reasoning"><strong>News (-2):</strong> Oil India fell alongside the upstream oil sector as crude prices collapsed on the peace deal. <strong>Geopolitical (-3):</strong> Like ONGC, Oil India's profitability is directly linked to crude realisation prices — lower crude = lower revenues. A structural re-rating lower is possible if the peace deal holds and oil normalises at $75–80. <strong>Fundamentals (+1):</strong> Somewhat more insulated by natural gas operations; still a net negative from today's news. <strong>Momentum (0):</strong> Had been range-bound; crude decline is the new headwind.</div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-head">
+          <span><span class="ticker">NTPC.NS</span> <span class="company">NTPC Limited</span></span>
+          <span class="price"><span class="change neg">-1.6% session</span></span>
+          <span class="score-badge">-3</span>
+        </div>
+        <div class="reasoning"><strong>News (-2):</strong> NTPC was the biggest Nifty50 loser today despite the broad market rally. Power sector names often underperform on risk-on days as capital rotates to higher-beta names; also, India's WPI inflation jumped to 9.68% in May (vs. 8.3% prior), raising input cost concerns for power utilities. <strong>Fundamentals (-1):</strong> Utility P/E multiples compress when broader market P/Es expand (rotation). <strong>Momentum (-1):</strong> Breaking trend relative to broader Sensex gains today.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ON THE RADAR -->
+  <div class="radar-block">
+    <h3>📡 On the radar — watch but no strong call</h3>
+    <div class="radar-item"><span class="r-ticker">ROKU</span> — Fox acquisition at $160/share creates a floor near deal price ($147); modest upside capped by deal uncertainty. Score: 0.</div>
+    <div class="radar-item"><span class="r-ticker">META</span> — Rallied alongside broader tech on rate-cut optimism and oil fall. No company-specific catalyst today; AI spending narrative remains strong. Score: +2 (below prediction threshold).</div>
+    <div class="radar-item"><span class="r-ticker">RELIANCE.NS</span> — Mixed oil picture: refining margins may benefit from crack spreads even as crude falls; Jio Platforms entered WIPO top-20 PCT ranking. Offsetting forces → Score: +1.</div>
+    <div class="radar-item"><span class="r-ticker">TRENT.NS</span> — Top Nifty50 gainer at +5.5% on general risk-on consumer sentiment. No specific company catalyst beyond macro — could extend if retail data confirms consumer recovery.</div>
+    <div class="radar-item"><span class="r-ticker">HDFCAMC.NS</span> — FM Nirmala Sitharaman signalled measures to attract more foreign capital; financial sector broadly positive but no single large catalyst.</div>
+  </div>
+
+  <!-- ============ GEOPOLITICAL IMPACT ============ -->
+  <h2 class="section">Geopolitical impact</h2>
+  <div class="geo-grid">
+
+    <article class="geo-card">
+      <h3 class="geo-theme">🕊️ US–Iran Peace Deal &amp; Strait of Hormuz Reopening — The Dominant Theme of 2026</h3>
+      <p class="geo-context">After a near four-month conflict in which Iran blockaded the Strait of Hormuz — disrupting roughly 14 million barrels of daily oil flows — the US and Iran have reached a historic memorandum of understanding to end hostilities. President Trump announced on Truth Social that the deal was "complete," authorising toll-free reopening of the strait and lifting the US naval blockade of Iranian ports. Pakistani Prime Minister Shehbaz Sharif, who helped broker the agreement, confirmed a formal signing ceremony in Switzerland on Friday. The deal sent global markets into full risk-on mode: Nasdaq surged 3%, the Dow set an all-time record, Asian and European indices hit multi-year highs, and Brent crude fell more than 4% to around $83.5 per barrel — its lowest since March. Bond yields fell as Fed rate-hike bets receded, and Bitcoin climbed above $66,000. The deal's durability remains uncertain — the full text has not been published and nuclear negotiation follow-ons could still prove contentious — but the immediate market reaction is decisive and directional.</p>
+      <div class="geo-split">
+        <div class="geo-side winners">
+          <div class="geo-label">▲ Beneficiaries</div>
+          <ul>
+            <li><span class="geo-ticker">MU</span> — Rate-cut expectations boost high-multiple growth tech</li>
+            <li><span class="geo-ticker">NVDA</span> — Same macro tailwind; AI spending uninterrupted</li>
+            <li><span class="geo-ticker">DAL / UAL / AAL</span> — Jet fuel costs falling; airlines re-rate</li>
+            <li><span class="geo-ticker">CCL / RCL</span> — Cruise names up on lower fuel costs and safer seas</li>
+            <li><span class="geo-ticker">INDIGO.NS</span> — India airline; fuel is 30% of opex; INR strengthened</li>
+            <li><span class="geo-ticker">ASIANPAINT.NS</span> — Oil-derived input costs fall; margin improvement expected</li>
+            <li><span class="geo-ticker">KALYANKJIL.NS</span> — Gold rose even as oil fell; jewellery beneficiary</li>
+            <li><span class="geo-ticker">STNG / FRO</span> — Tanker names briefly impacted; longer-run rerouting premium unwinds</li>
+          </ul>
+        </div>
+        <div class="geo-side losers">
+          <div class="geo-label">▼ Victims</div>
+          <ul>
+            <li><span class="geo-ticker">XOM / CVX / COP</span> — Upstream US oil; crude revenue falls directly</li>
+            <li><span class="geo-ticker">FANG / APA / MRO</span> — Permian producers; geopolitical risk premium evaporates</li>
+            <li><span class="geo-ticker">VLO / PSX</span> — Refining cracks may narrow as supply normalises</li>
+            <li><span class="geo-ticker">ONGC.NS / OILIND.NS</span> — Indian upstream E&amp;P; crude-price correlated revenue</li>
+            <li><span class="geo-ticker">LMT / RTX / NOC</span> — Defence names may give back war-premium; watch for profit-taking</li>
+            <li><span class="geo-ticker">HAL.NS / BEL.NS</span> — Indian defence names; geopolitical risk premium partially deflates</li>
+          </ul>
+        </div>
+      </div>
+      <div class="geo-sources">
+        <a href="https://www.aljazeera.com/economy/2026/6/15/stock-markets-soar-oil-falls-as-us-iran-confirm-deal-to-end-war" target="_blank" rel="noopener">Al Jazeera</a>
+        <a href="https://www.bloomberg.com/news/articles/2026-06-14/us-futures-climb-oil-falls-on-iran-peace-deal-markets-wrap" target="_blank" rel="noopener">Bloomberg</a>
+        <a href="https://gulfnews.com/business/markets/us-iran-deal-sends-oil-lower-and-lifts-gold-stocks-and-bitcoin-1.500574957" target="_blank" rel="noopener">Gulf News</a>
+        <a href="https://www.cnbc.com/2026/06/14/stock-market-today-live-updates.html" target="_blank" rel="noopener">CNBC</a>
+      </div>
+    </article>
+
+    <article class="geo-card">
+      <h3 class="geo-theme">🚀 SpaceX IPO — Largest in History; Reshaping US Equity Markets</h3>
+      <p class="geo-context">SpaceX completed its record-shattering Nasdaq IPO on June 12, raising $85.7 billion (including the greenshoe) at $135/share — more than double Saudi Aramco's 2019 record. On its second trading day (today), the stock extended gains above $178, pushing the company's market cap above $2 trillion and making Elon Musk the world's first trillionaire. The IPO is notable for its 30% retail allocation — far higher than typical mega-IPOs. Russell index inclusion is set for June 26, with MSCI to follow, which will mechanically force trillions in passive fund flows. The company has signed major cloud and AI compute agreements with Google and Anthropic's xAI, anchoring recurring revenue. However, Morningstar's fair value estimate is near $780 billion, suggesting significant speculative premium at current prices.</p>
+      <div class="geo-split">
+        <div class="geo-side winners">
+          <div class="geo-label">▲ Beneficiaries</div>
+          <ul>
+            <li><span class="geo-ticker">SPCX</span> — Direct; index inclusion mechanics support price</li>
+            <li><span class="geo-ticker">ASTS</span> — AST SpaceMobile; rising tide for commercial space names</li>
+            <li><span class="geo-ticker">LUNR</span> — Intuitive Machines; SpaceX halo effect on space sector</li>
+            <li><span class="geo-ticker">NVDA</span> — Starlink's AI infrastructure deals route through Nvidia chips</li>
+          </ul>
+        </div>
+        <div class="geo-side losers">
+          <div class="geo-label">▼ Victims</div>
+          <ul>
+            <li><span class="geo-ticker">TSLA</span> — Musk attention and capital dilution concern; SpaceX now larger than Tesla</li>
+            <li><span class="geo-ticker">Retail-held AI names</span> — CNBC reports retail traders rotating into SPCX from AI favourites</li>
+          </ul>
+        </div>
+      </div>
+      <div class="geo-sources">
+        <a href="https://www.thestreet.com/stock-market-today/stock-market-today-dow-jones-sp-500-nasdaq-updates-june-15-2026" target="_blank" rel="noopener">TheStreet</a>
+        <a href="https://spacexchart.com/" target="_blank" rel="noopener">SpaceX Chart</a>
+      </div>
+    </article>
+
+    <article class="geo-card">
+      <h3 class="geo-theme">🇮🇳 Vedanta Demerger — 4 New Entities Begin Trading on NSE/BSE</h3>
+      <p class="geo-context">Today marks the stock market debut of four demerged entities from Vedanta Limited: Vedanta Oil &amp; Gas (VOGL), Vedanta Power, Vedanta Aluminium Metal, and Vedanta Iron &amp; Steel — each now independently listed alongside the parent Vedanta entity. The demerger was executed with a record date of May 1, 2026. This is one of the largest corporate restructurings in Indian market history, creating five separately traded Vedanta Group entities and unlocking sector-specific valuations for each business. Analysts are divided on which demerged entity offers the best near-term risk-reward, with Aluminium and Iron &amp; Steel seen as most sensitive to China stimulus data.</p>
+      <div class="geo-split">
+        <div class="geo-side winners">
+          <div class="geo-label">▲ Beneficiaries</div>
+          <ul>
+            <li><span class="geo-ticker">VEDL.NS</span> — Parent Vedanta retains diversified exposure; demerger unlocks value</li>
+            <li><span class="geo-ticker">VOGL</span> — Oil &amp; Gas unit; may benefit from Iran deal dynamics long-run</li>
+            <li><span class="geo-ticker">Vedanta Aluminium</span> — China stimulus watch; power cost relief from lower crude</li>
+          </ul>
+        </div>
+        <div class="geo-side losers">
+          <div class="geo-label">▼ Caution</div>
+          <ul>
+            <li><span class="geo-ticker">VOGL</span> — Oil revenue exposed to today's crude price decline</li>
+            <li><span class="geo-ticker">Vedanta Power</span> — High WPI inflation (9.68% in May) raises fuel input cost risk</li>
+          </ul>
+        </div>
+      </div>
+      <div class="geo-sources">
+        <a href="https://www.business-standard.com/markets/capital-market-news/stock-alert-ashoka-buildcon-nlc-india-reliance-industries-vedanta-rbl-bank-126061500160_1.html" target="_blank" rel="noopener">Business Standard</a>
+        <a href="https://www.businesstoday.in/markets/stocks/story/top-stocks-in-news-ril-yes-bank-nestle-drl-ipca-power-grid-rbl-bank-vedanta-entities-536799-2026-06-15" target="_blank" rel="noopener">BusinessToday</a>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- ============ US NEWS ============ -->
+  <h2 class="section">US market news</h2>
+  <div class="news-grid">
+
+    <article class="news-card">
+      <h3 class="news-head">Broad US rally on US–Iran peace deal; Dow hits all-time record</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">SPY</span><span class="ticker-chip">QQQ</span><span class="ticker-chip">DJI</span>
+        <span class="catalyst-chip pos">Geopolitical resolution</span>
+        <span>Source: Bloomberg / Yahoo Finance</span>
+      </div>
+      <p class="summary">The S&amp;P 500 rose 1.65%, the Nasdaq Composite surged 3.07%, and the Dow Jones Industrial Average set a new all-time closing record, rising 0.92%. The catalyst was a memorandum of understanding between the US and Iran agreeing to end their four-month conflict and reopen the Strait of Hormuz toll-free. WTI crude fell below $81, easing inflation fears and reducing the probability of near-term Federal Reserve rate hikes. New Fed Chair Kevin Warsh chairs his first meeting tomorrow, with markets now pricing a more patient stance.</p>
+      <a class="source" href="https://finance.yahoo.com/markets/stocks/live/stock-market-today-monday-june-15-224751171.html" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+    <article class="news-card">
+      <h3 class="news-head">Micron surpasses $1,000/share as AI memory demand triggers price-target surge</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">MU</span>
+        <span class="catalyst-chip pos">Analyst upgrade / AI demand</span>
+        <span>Source: TipRanks / CNN Markets</span>
+      </div>
+      <p class="summary">Micron Technology crossed the $1,000 per share milestone today, with market cap above $1.1 trillion. TD Cowen raised its price target by 127% to $1,500, citing persistent AI-driven DRAM demand. Last quarter, Micron delivered $23.9B in revenue vs. $20B expected — a massive beat — and next-quarter estimates point to $35B. Earnings due June 24 are widely anticipated to be a catalyst. Multiple analysts see the AI memory supercycle as sustaining elevated growth through 2027.</p>
+      <a class="source" href="https://www.cnn.com/markets/stocks/MU" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+    <article class="news-card">
+      <h3 class="news-head">NVIDIA executes $25 billion bond offering, largest since 2021</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">NVDA</span>
+        <span class="catalyst-chip pos">Corporate finance / Buyback signal</span>
+        <span>Source: SEC Filing / TipRanks</span>
+      </div>
+      <p class="summary">NVIDIA priced a heavily oversubscribed $25 billion multi-tranche bond deal today, with maturities ranging from 2028 to 2056 at coupons of 4.25–4.5%. The company said proceeds will fund general corporate purposes including debt refinancing and buybacks. Goldman Sachs flagged potential ROE compression from rising capex among cloud customers, but the bond's oversubscription signals continued institutional confidence in NVIDIA's cash generation. Stock closed at $211, up slightly on the day.</p>
+      <a class="source" href="https://www.sec.gov/Archives/edgar/data/0001045810/000119312526271326/d49394dfwp.htm" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+    <article class="news-card">
+      <h3 class="news-head">Fox Corporation acquires Roku in $22 billion streaming deal</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">FOX</span><span class="ticker-chip">ROKU</span>
+        <span class="catalyst-chip neg">M&amp;A (acquirer punished)</span>
+        <span>Source: TheStreet / Bloomberg</span>
+      </div>
+      <p class="summary">Fox Corporation announced it would acquire Roku in a cash-and-stock deal valuing the streaming platform at approximately $22 billion, representing an 11% premium to Roku's Friday closing price. Fox framed the deal as uniting sports and news content with 100 million streaming households and Roku's first-party data. Markets responded harshly to Fox as an acquirer — the stock fell 9.5% to 15% as investors questioned the strategic fit and deal valuation. Roku shares edged modestly lower despite the premium, reflecting deal uncertainty.</p>
+      <a class="source" href="https://www.thestreet.com/stock-market-today/stock-market-today-dow-jones-sp-500-nasdaq-updates-june-15-2026" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+    <article class="news-card">
+      <h3 class="news-head">American Express buys TheFork from TripAdvisor for $700 million</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">AXP</span><span class="ticker-chip">TRIP</span>
+        <span class="catalyst-chip pos">M&amp;A (seller rewarded)</span>
+        <span>Source: Investing.com / TheStreet</span>
+      </div>
+      <p class="summary">American Express agreed to acquire TheFork — a restaurant reservation and management platform operating across 11 European countries — from Tripadvisor for $700 million in an all-cash deal. TheFork generated $232M in trailing-12-month revenue and $28M in adjusted EBITDA. The deal fits AXP's push into premium dining experiences for its cardholder base. Tripadvisor shares jumped 12% in premarket on the divestiture, which reduces complexity and generates meaningful cash proceeds. AXP stock rose 3.5%.</p>
+      <a class="source" href="https://www.investing.com/news/stock-market-news/tripadvisor-stock-jumps-on-700m-thefork-sale-to-amex-93CH-4741775" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+    <article class="news-card">
+      <h3 class="news-head">SpaceX extends IPO gains on second trading day; index inclusion set for June 26</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">SPCX</span>
+        <span class="catalyst-chip pos">Post-IPO momentum / Index inclusion</span>
+        <span>Source: CNBC / Investing.com</span>
+      </div>
+      <p class="summary">SpaceX rose approximately 11% on its second Nasdaq trading day, adding to Friday's 19.3% IPO pop and closing near $178. The company raised a total of $85.7 billion including the greenshoe option — the largest IPO in history. Russell index inclusion is scheduled for June 26, which will trigger mechanical buying from passive funds. Dan Niles of Niles Investment Management noted that while valuation is extreme (P/S near 110x), index-driven inflows and the limited tradeable float support near-term price. Vice President Vance confirmed the Strait of Hormuz would reopen toll-free, boosting overall risk sentiment that lifted SPCX further.</p>
+      <a class="source" href="https://tradersunion.com/news/financial-news/show/2366719-fox-tripadvisor-spacex-stock-moves/" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+    <article class="news-card">
+      <h3 class="news-head">Wolfspeed surges 15%+ after post-bankruptcy restructuring and AI pivot</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">WOLF</span>
+        <span class="catalyst-chip pos">Restructuring / AI pivot</span>
+        <span>Source: TipRanks / CNN Markets</span>
+      </div>
+      <p class="summary">Wolfspeed — the silicon carbide semiconductor maker — surged more than 15% after releasing pro forma financials following its reorganisation plan, presenting investors with a cleaner post-restructuring balance sheet. The company has pivoted toward AI data-centre power management solutions, a high-growth end market. Earlier in May, Citrini Research flagged the stock as a "crouching tiger" before a 173% surge, and today's reorganisation clarity reignites the narrative. The stock remains speculative given ongoing losses, but the catalyst is the structural reset.</p>
+      <a class="source" href="https://www.cnn.com/markets/stocks/WOLF" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+    <article class="news-card">
+      <h3 class="news-head">US energy sector falls as crude collapses on Hormuz deal</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">XOM</span><span class="ticker-chip">CVX</span><span class="ticker-chip">FANG</span><span class="ticker-chip">APA</span>
+        <span class="catalyst-chip neg">Geopolitical / Oil price collapse</span>
+        <span>Source: CNBC / Yahoo Finance</span>
+      </div>
+      <p class="summary">The entire US energy sector sold off sharply as WTI crude fell 5% to near $80 per barrel — its lowest in several months — after the US–Iran peace deal removed the supply disruption risk premium. APA and Devon Energy fell more than 3.5%; Exxon and Chevron declined more than 2.5%; Marathon Petroleum and EOG Resources dropped about 3%. Airlines and cruise names were among the session's beneficiaries, with lower jet fuel costs directly improving unit economics. The rotation out of energy into tech and consumer cyclicals was the clearest sector-level trade of the session.</p>
+      <a class="source" href="https://www.cnbc.com/2026/06/14/stock-market-today-live-updates.html" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+  </div>
+
+  <!-- ============ INDIA NEWS ============ -->
+  <h2 class="section">India market news</h2>
+  <div class="news-grid">
+
+    <article class="news-card">
+      <h3 class="news-head">Sensex gains 736 points, Nifty closes above 23,850 on global risk-on wave</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">NIFTY</span><span class="ticker-chip">SENSEX</span>
+        <span class="catalyst-chip pos">Geopolitical / Risk-on</span>
+        <span>Source: Business Standard / Trendlyne</span>
+      </div>
+      <p class="summary">India's benchmark indices posted their strongest session in weeks — Sensex closed at 76,264 (+0.97%) and Nifty50 at 23,854 (+0.98%) — as Dalal Street cheered the US–Iran peace deal. The market opened with a gap-up, briefly pushing Nifty past 24,000 in early trade before profit-booking trimmed gains slightly. Market breadth was strongly positive at 4:1. FII activity was modestly positive at ₹200Cr, while DII buying reached ₹3,189Cr. Nifty Realty led sector gains at +3.96%; Auto and Consumer Durables added more than 2.5% each. The rupee strengthened 40 paise against the dollar.</p>
+      <a class="source" href="https://www.business-standard.com/markets/news/stock-market-live-june-15-nse-bse-sensex-today-nifty-gift-nifty-us-iran-deal-brent-crude-oil-prices-126061500093_1.html" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+    <article class="news-card">
+      <h3 class="news-head">Vedanta demerger: Four new entities begin independent trading on NSE and BSE</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">VEDL.NS</span>
+        <span class="catalyst-chip neu">Corporate event / Demerger listing</span>
+        <span>Source: BusinessToday / Business Standard</span>
+      </div>
+      <p class="summary">Four demerged Vedanta entities — Vedanta Oil &amp; Gas (VOGL), Vedanta Power, Vedanta Aluminium Metal, and Vedanta Iron &amp; Steel — began independent trading on NSE and BSE today, completing one of India's largest corporate restructurings. The demerger, executed with a record date of May 1, 2026, means five Vedanta group entities are now separately listed. Analysts are assessing which unit offers the best standalone value; the aluminium and iron &amp; steel businesses are flagged as having the most commodity cycle sensitivity.</p>
+      <a class="source" href="https://www.businesstoday.in/markets/stocks/story/top-stocks-in-news-ril-yes-bank-nestle-drl-ipca-power-grid-rbl-bank-vedanta-entities-536799-2026-06-15" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+    <article class="news-card">
+      <h3 class="news-head">Ashoka Buildcon surges 12% on back-to-back government project wins</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">ASHOKA.NS</span>
+        <span class="catalyst-chip pos">Order win</span>
+        <span>Source: Business Standard / Upstox</span>
+      </div>
+      <p class="summary">Ashoka Buildcon jumped nearly 12% to ₹138, becoming the biggest gainer in the BSE's 'A' group, after winning a letter of acceptance from the Chhattisgarh State Industrial Development Corporation for a Gems &amp; Jewellery Park project worth ₹112.4 crore under a PPP model. The company has also added a Lift Irrigation Scheme order to its Maharashtra book. Volume on BSE ran at 13x the one-month daily average, indicating strong institutional participation on the news. The company is an EPC and highway concession operator with a diversifying infrastructure order book.</p>
+      <a class="source" href="https://www.business-standard.com/markets/capital-market-news/ashoka-buildcon-ltd-leads-gainers-in-a-group-126061500338_1.html" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+    <article class="news-card">
+      <h3 class="news-head">Indian Oil, Asian Paints, tyre stocks rally as crude prices tumble</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">IOC.NS</span><span class="ticker-chip">ASIANPAINT.NS</span><span class="ticker-chip">MRF.NS</span>
+        <span class="catalyst-chip pos">Geopolitical / Oil price tailwind</span>
+        <span>Source: Upstox</span>
+      </div>
+      <p class="summary">Oil marketing companies, paints manufacturers, and tyre producers rose sharply as Brent crude fell more than 4% on the Iran peace deal. These sectors benefit from lower crude-derived input costs — Indian Oil Corporation, Asian Paints, JK Tyre, and others gained notably. The INR's 40-paise strengthening amplified the benefit for dollar-denominated crude importers. In sharp contrast, upstream producers ONGC and Oil India fell, as their revenues are directly linked to crude realisation prices.</p>
+      <a class="source" href="https://upstox.com/news/market-news/stocks/indian-oil-asian-paints-jk-tyre-indi-go-in-focus-as-us-iran-peace-deal-sends-oil-prices-tumbling/article-195300/" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+    <article class="news-card">
+      <h3 class="news-head">Kalyan Jewellers and Titan surge as gold hits ₹1.53 lakh per 10 grams</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">KALYANKJIL.NS</span><span class="ticker-chip">TITAN.NS</span>
+        <span class="catalyst-chip pos">Gold price rally</span>
+        <span>Source: Upstox</span>
+      </div>
+      <p class="summary">Gold futures on the MCX surged ₹2,191 (1.46%) to ₹1,52,719 per 10 grams, while international gold gained 2.1% to $4,328/ounce, as safe-haven demand persisted alongside the risk-on rally. Kalyan Jewellers India rose 11.09% to ₹383, while Titan Company gained 2.38% to ₹4,284. The combination of a stronger rupee (reducing gold import costs) and higher global gold prices creates a positive environment for Indian jewellers. Kalyan Jewellers' Q4 FY26 results showed a 118% jump in net profit and 65%+ revenue growth in India operations.</p>
+      <a class="source" href="https://upstox.com/news/market-news/stocks/kalyan-jewellers-titan-other-jewellery-stocks-rise-as-gold-prices-climb-amid-us-iran-peace-deal/article-195329/" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+    <article class="news-card">
+      <h3 class="news-head">Bharat Forge showcases defence artillery at Eurosatory 2026 exhibition</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">BFORG.NS</span>
+        <span class="catalyst-chip pos">Defence order pipeline</span>
+        <span>Source: Business Standard</span>
+      </div>
+      <p class="summary">Bharat Forge's defence subsidiary Kalyani Strategic Systems showcased its MArG artillery gun series at Eurosatory 2026 in Paris — one of the world's premier defence and security exhibitions. The display elevates Bharat Forge's international defence profile at a time when global defence budgets remain elevated even post-Iran conflict resolution. The stock gained nearly 4% on the session. Bharat Forge is expanding rapidly in defence as a high-margin diversification from its automotive forging core business.</p>
+      <a class="source" href="https://blog.liquide.life/share-market-today-nifty-bank-nifty-15-june-2026/" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+    <article class="news-card">
+      <h3 class="news-head">Schneider Electric Infra hits 10% upper circuit on Foxconn AI data-centre collaboration</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">SCHNEIDER.NS</span>
+        <span class="catalyst-chip pos">Strategic partnership / AI</span>
+        <span>Source: liquide.life</span>
+      </div>
+      <p class="summary">Schneider Electric Infrastructure hit the 10% upper circuit after announcing a collaboration with Foxconn to co-develop next-generation reference architectures for AI data centres. The partnership positions Schneider as a critical enabler for India's growing AI infrastructure buildout. With global hyperscalers increasing their India data-centre footprint, and the SpaceX/xAI/Anthropic compute deals signalling sustained demand, power management infrastructure providers like Schneider are emerging as under-the-radar AI beneficiaries.</p>
+      <a class="source" href="https://blog.liquide.life/share-market-today-nifty-bank-nifty-15-june-2026/" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+    <article class="news-card">
+      <h3 class="news-head">India WPI inflation jumps to 9.68% in May; fuel inflation at 30%</h3>
+      <div class="news-meta">
+        <span class="ticker-chip">NIFTY</span>
+        <span class="catalyst-chip neg">Macro risk / Inflation</span>
+        <span>Source: Business Standard</span>
+      </div>
+      <p class="summary">India's wholesale price inflation surged to 9.68% in May 2026, up sharply from 8.30% in April, according to government data released under the new WPI series. Fuel and power inflation hit 30.33% — up from 24.89% the prior month — reflecting the full pass-through of elevated energy costs from the Hormuz blockade. Food inflation rose to 4.49% from 3.11%. While today's oil price collapse should begin unwinding fuel inflation in June data, the May print is a reminder that inflation pressures remain real. Power utilities and input-cost-sensitive manufacturers face near-term margin headwinds even as the inflation outlook improves.</p>
+      <a class="source" href="https://www.business-standard.com/markets/capital-market-news/sensex-nifty-surge-over-1-european-mrkt-advance-126061500500_1.html" target="_blank" rel="noopener">Read original →</a>
+    </article>
+
+  </div>
+
+  <!-- ============ FUNDAMENTALS APPENDIX ============ -->
+  <h2 class="section">Fundamentals appendix</h2>
+  <div class="table-wrap">
+    <table class="fundamentals" id="fundamentals-table">
+      <thead>
+        <tr>
+          <th data-col="ticker">Ticker</th>
+          <th data-col="company">Company</th>
+          <th data-col="market">Mkt</th>
+          <th data-col="price" data-numeric="true">Price</th>
+          <th data-col="change" data-numeric="true">Chg %</th>
+          <th data-col="mcap" data-numeric="true">Mkt Cap</th>
+          <th data-col="pe" data-numeric="true">P/E (TTM)</th>
+          <th data-col="fpe" data-numeric="true">Fwd P/E</th>
+          <th data-col="eps" data-numeric="true">EPS (TTM)</th>
+          <th data-col="rev" data-numeric="true">Revenue</th>
+          <th data-col="de" data-numeric="true">D/E</th>
+          <th data-col="margin" data-numeric="true">Net Margin</th>
+          <th data-col="52w">52W Range</th>
+          <th data-col="sector">Sector</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ticker">MU</td>
+          <td>Micron Technology</td>
+          <td>US</td>
+          <td class="num">$1,063</td>
+          <td class="num">+8%</td>
+          <td class="num">$1.11T</td>
+          <td class="num">46.3</td>
+          <td class="num">~20</td>
+          <td class="num">$21.46</td>
+          <td class="num">~$100B (FY26E)</td>
+          <td class="num">—</td>
+          <td class="num">~35%+</td>
+          <td>$103–$1,089</td>
+          <td>Semiconductors / AI Memory</td>
+        </tr>
+        <tr>
+          <td class="ticker">NVDA</td>
+          <td>NVIDIA Corporation</td>
+          <td>US</td>
+          <td class="num">$211</td>
+          <td class="num">+1.6%</td>
+          <td class="num">~$5.2T</td>
+          <td class="num">31–41</td>
+          <td class="num">23.0</td>
+          <td class="num">~$5.50</td>
+          <td class="num">—</td>
+          <td class="num">0.4</td>
+          <td class="num">~55%</td>
+          <td>$141–$237</td>
+          <td>Semiconductors / AI Infrastructure</td>
+        </tr>
+        <tr>
+          <td class="ticker">SPCX</td>
+          <td>SpaceX (Space Exploration Tech.)</td>
+          <td>US</td>
+          <td class="num">$178</td>
+          <td class="num">+11%</td>
+          <td class="num">~$2.1T</td>
+          <td class="num">N/A (loss)</td>
+          <td class="num">—</td>
+          <td class="num">N/A</td>
+          <td class="num">~$19B (2025)</td>
+          <td class="num">—</td>
+          <td class="num">-45%</td>
+          <td>$135–$179</td>
+          <td>Aerospace / Satellite / AI Compute</td>
+        </tr>
+        <tr>
+          <td class="ticker">TRIP</td>
+          <td>Tripadvisor</td>
+          <td>US</td>
+          <td class="num">+12%</td>
+          <td class="num">+12%</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td>—</td>
+          <td>Travel / Online Platforms</td>
+        </tr>
+        <tr>
+          <td class="ticker">WOLF</td>
+          <td>Wolfspeed Inc.</td>
+          <td>US</td>
+          <td class="num">+15.5%</td>
+          <td class="num">+15.5%</td>
+          <td class="num">Mid-cap</td>
+          <td class="num">N/A (loss)</td>
+          <td class="num">—</td>
+          <td class="num">N/A</td>
+          <td class="num">—</td>
+          <td class="num">High</td>
+          <td class="num">Negative</td>
+          <td>—</td>
+          <td>Semiconductors / Power / SiC</td>
+        </tr>
+        <tr>
+          <td class="ticker">FOX</td>
+          <td>Fox Corporation</td>
+          <td>US</td>
+          <td class="num">$53</td>
+          <td class="num">-9.5%</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">High (post-Roku deal)</td>
+          <td class="num">—</td>
+          <td>—</td>
+          <td>Media / News / Streaming</td>
+        </tr>
+        <tr>
+          <td class="ticker">ROKU</td>
+          <td>Roku Inc.</td>
+          <td>US</td>
+          <td class="num">$148</td>
+          <td class="num">+2.8%</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td>—</td>
+          <td>Streaming Hardware / Platform</td>
+        </tr>
+        <tr>
+          <td class="ticker">AXP</td>
+          <td>American Express</td>
+          <td>US</td>
+          <td class="num">+3.5%</td>
+          <td class="num">+3.5%</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td>—</td>
+          <td>Financial Services / Payments</td>
+        </tr>
+        <tr>
+          <td class="ticker">FANG</td>
+          <td>Diamondback Energy</td>
+          <td>US</td>
+          <td class="num">-3.5%</td>
+          <td class="num">-3.5%</td>
+          <td class="num">$54.6B</td>
+          <td class="num">~13–16</td>
+          <td class="num">—</td>
+          <td class="num">$4.23 Q1</td>
+          <td class="num">—</td>
+          <td class="num">Moderate</td>
+          <td class="num">~27%</td>
+          <td>—</td>
+          <td>Energy / Oil &amp; Gas (Permian)</td>
+        </tr>
+        <tr>
+          <td class="ticker">XOM</td>
+          <td>ExxonMobil</td>
+          <td>US</td>
+          <td class="num">-2.5%</td>
+          <td class="num">-2.5%</td>
+          <td class="num">~$500B+</td>
+          <td class="num">~14</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">Low-Mod</td>
+          <td class="num">~10–12%</td>
+          <td>—</td>
+          <td>Energy / Integrated Oil</td>
+        </tr>
+        <tr>
+          <td class="ticker">APA</td>
+          <td>APA Corporation</td>
+          <td>US</td>
+          <td class="num">-3.5%</td>
+          <td class="num">-3.5%</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">High</td>
+          <td class="num">—</td>
+          <td>—</td>
+          <td>Energy / E&amp;P</td>
+        </tr>
+        <tr>
+          <td class="ticker">KALYANKJIL.NS</td>
+          <td>Kalyan Jewellers India</td>
+          <td>India</td>
+          <td class="num">₹383</td>
+          <td class="num">+11.1%</td>
+          <td class="num">₹35,604Cr</td>
+          <td class="num">~35</td>
+          <td class="num">27x (FY27E)</td>
+          <td class="num">—</td>
+          <td class="num">₹10,275Cr (Q4 FY26)</td>
+          <td class="num">—</td>
+          <td class="num">~4%</td>
+          <td>₹327–₹618</td>
+          <td>Jewellery / Consumer</td>
+        </tr>
+        <tr>
+          <td class="ticker">INDIGO.NS</td>
+          <td>InterGlobe Aviation (IndiGo)</td>
+          <td>India</td>
+          <td class="num">+4.1%</td>
+          <td class="num">+4.1%</td>
+          <td class="num">—</td>
+          <td class="num">~18</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">High</td>
+          <td class="num">~8%</td>
+          <td>—</td>
+          <td>Aviation</td>
+        </tr>
+        <tr>
+          <td class="ticker">TITAN.NS</td>
+          <td>Titan Company Ltd</td>
+          <td>India</td>
+          <td class="num">₹4,284</td>
+          <td class="num">+2.4%</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">Low</td>
+          <td class="num">~11%</td>
+          <td>—</td>
+          <td>Jewellery / Consumer Durables</td>
+        </tr>
+        <tr>
+          <td class="ticker">ASHOKA.NS</td>
+          <td>Ashoka Buildcon</td>
+          <td>India</td>
+          <td class="num">₹138</td>
+          <td class="num">+11.9%</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">Moderate</td>
+          <td class="num">—</td>
+          <td>—</td>
+          <td>Infrastructure / EPC / Highways</td>
+        </tr>
+        <tr>
+          <td class="ticker">BFORG.NS</td>
+          <td>Bharat Forge</td>
+          <td>India</td>
+          <td class="num">+3.8%</td>
+          <td class="num">+3.8%</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">Moderate</td>
+          <td class="num">—</td>
+          <td>—</td>
+          <td>Auto Components / Defence</td>
+        </tr>
+        <tr>
+          <td class="ticker">ONGC.NS</td>
+          <td>Oil &amp; Natural Gas Corp.</td>
+          <td>India</td>
+          <td class="num">-1.0%</td>
+          <td class="num">-1.0%</td>
+          <td class="num">—</td>
+          <td class="num">Low</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">Low</td>
+          <td class="num">~12%</td>
+          <td>—</td>
+          <td>Energy / Upstream E&amp;P (PSU)</td>
+        </tr>
+        <tr>
+          <td class="ticker">OILIND.NS</td>
+          <td>Oil India Ltd</td>
+          <td>India</td>
+          <td class="num">-1.5%</td>
+          <td class="num">-1.5%</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">Low</td>
+          <td class="num">—</td>
+          <td>—</td>
+          <td>Energy / Upstream E&amp;P (PSU)</td>
+        </tr>
+        <tr>
+          <td class="ticker">NTPC.NS</td>
+          <td>NTPC Limited</td>
+          <td>India</td>
+          <td class="num">-1.6%</td>
+          <td class="num">-1.6%</td>
+          <td class="num">—</td>
+          <td class="num">~15</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">High</td>
+          <td class="num">~12%</td>
+          <td>—</td>
+          <td>Utilities / Power Generation</td>
+        </tr>
+        <tr>
+          <td class="ticker">VEDL.NS</td>
+          <td>Vedanta Ltd</td>
+          <td>India</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">High</td>
+          <td class="num">—</td>
+          <td>—</td>
+          <td>Metals / Mining / Diversified</td>
+        </tr>
+        <tr>
+          <td class="ticker">TRENT.NS</td>
+          <td>Trent Ltd (Tata Group)</td>
+          <td>India</td>
+          <td class="num">+5.5%</td>
+          <td class="num">+5.5%</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">Low</td>
+          <td class="num">—</td>
+          <td>—</td>
+          <td>Retail / Consumer</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="disclaimer">
+    <strong>Disclaimer:</strong> This report is generated from public news sources and financial data and is for informational purposes only. It is not investment advice. Stock predictions are inherently uncertain; geopolitical events are particularly difficult to forecast; do your own research and consult a licensed financial advisor before making investment decisions.
+  </footer>
+
+</div>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  }
+
+  (function() {
+    const table = document.getElementById('fundamentals-table');
+    if (!table) return;
+    const headers = table.querySelectorAll('th');
+    const tbody = table.querySelector('tbody');
+    let sortState = { col: null, asc: true };
+
+    headers.forEach((th, idx) => {
+      const indicator = document.createElement('span');
+      indicator.className = 'sort-indicator';
+      indicator.textContent = '↕';
+      th.appendChild(indicator);
+      th.addEventListener('click', () => sortBy(idx, th.dataset.numeric === 'true'));
+    });
+
+    function parseNum(s) {
+      if (s == null) return -Infinity;
+      const cleaned = String(s).replace(/[%,$₹+]/g, '').trim();
+      const match = cleaned.match(/^(-?[\d.]+)\s*([TBMKtbmk]|cr|Cr|CR|L|l)?/);
+      if (!match) return -Infinity;
+      let n = parseFloat(match[1]);
+      const suf = (match[2] || '').toLowerCase();
+      if (suf === 't') n *= 1e12;
+      else if (suf === 'b') n *= 1e9;
+      else if (suf === 'm') n *= 1e6;
+      else if (suf === 'k') n *= 1e3;
+      else if (suf === 'cr') n *= 1e7;
+      else if (suf === 'l') n *= 1e5;
+      return isNaN(n) ? -Infinity : n;
+    }
+
+    function sortBy(colIdx, numeric) {
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      const asc = sortState.col === colIdx ? !sortState.asc : true;
+      rows.sort((a, b) => {
+        const av = a.children[colIdx]?.textContent.trim() ?? '';
+        const bv = b.children[colIdx]?.textContent.trim() ?? '';
+        if (numeric) return (parseNum(av) - parseNum(bv)) * (asc ? 1 : -1);
+        return av.localeCompare(bv) * (asc ? 1 : -1);
+      });
+      rows.forEach(r => tbody.appendChild(r));
+      sortState = { col: colIdx, asc };
+      headers.forEach((h, i) => {
+        const ind = h.querySelector('.sort-indicator');
+        if (i === colIdx) ind.textContent = asc ? '↑' : '↓';
+        else ind.textContent = '↕';
+      });
+    }
+  })();
+</script>
+</body>
+</html>
